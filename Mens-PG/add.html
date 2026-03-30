@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tenant Management</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .form-container {
+            text-align: center;
+            margin: 20px;
+        }
+
+        input, select {
+            padding: 10px;
+            width: 220px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #1abc9c;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        table {
+            width: 90%;
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+
+        table, th, td {
+            border: 1px solid #ccc;
+        }
+
+        th {
+            background: #2c3e50;
+            color: white;
+        }
+
+        td, th {
+            padding: 10px;
+            text-align: center;
+        }
+
+        .paid {
+            color: green;
+            font-weight: bold;
+        }
+
+        .unpaid {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="report.html">Report</a>
+    <a href="index.html">Home</a>
+</div>
+
+<!-- FORM -->
+<div class="form-container">
+    <h2>Add Tenant</h2>
+
+    <input id="name" placeholder="Tenant Name"><br>
+    <input id="room" placeholder="Room Number"><br>
+    <input id="rent" placeholder="Rent Amount"><br>
+
+    <!-- Rent Status -->
+    <select id="status">
+        <option value="Paid">Paid</option>
+        <option value="Not Paid">Not Paid</option>
+    </select><br>
+
+    <!-- NEW: Payment Date -->
+    <input type="date" id="date"><br>
+
+    <!-- File Upload -->
+    <input type="file" id="document"><br><br>
+
+    <button onclick="addTenant()">Add Tenant</button>
+</div>
+
+<!-- TABLE -->
+<h2 style="text-align:center;">Tenant List</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Room</th>
+            <th>Rent</th>
+            <th>Status</th>
+            <th>Payment Date</th>
+            <th>Document</th>
+        </tr>
+    </thead>
+    <tbody id="tenantTable"></tbody>
+</table>
+
+<script>
+
+function addTenant() {
+    let name = document.getElementById("name").value;
+    let room = document.getElementById("room").value;
+    let rent = document.getElementById("rent").value;
+    let status = document.getElementById("status").value;
+    let date = document.getElementById("date").value;
+
+    let fileInput = document.getElementById("document");
+    let fileName = fileInput.files[0] ? fileInput.files[0].name : "No File";
+
+    if(name === "" || room === "" || rent === "") {
+        alert("Fill all fields!");
+        return;
+    }
+
+    let tenants = JSON.parse(localStorage.getItem("tenants")) || [];
+
+    tenants.push({
+        name,
+        room,
+        rent,
+        status,
+        date,
+        fileName
+    });
+
+    localStorage.setItem("tenants", JSON.stringify(tenants));
+
+    alert("Tenant Added!");
+
+    // clear form
+    document.getElementById("name").value = "";
+    document.getElementById("room").value = "";
+    document.getElementById("rent").value = "";
+    document.getElementById("date").value = "";
+    document.getElementById("document").value = "";
+
+    loadTenants();
+}
+
+function loadTenants() {
+    let tenants = JSON.parse(localStorage.getItem("tenants")) || [];
+    let table = document.getElementById("tenantTable");
+
+    table.innerHTML = "";
+
+    tenants.forEach(t => {
+        let statusClass = t.status === "Paid" ? "paid" : "unpaid";
+
+        let row = `
+        <tr>
+            <td>${t.name}</td>
+            <td>${t.room}</td>
+            <td>₹${t.rent}</td>
+            <td class="${statusClass}">${t.status}</td>
+            <td>${t.date || "-"}</td>
+            <td>${t.fileName}</td>
+        </tr>
+        `;
+
+        table.innerHTML += row;
+    });
+}
+
+// Load existing tenants
+loadTenants();
+
+</script>
+
+</body>
+</html>

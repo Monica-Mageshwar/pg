@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            width: 200px;
+            text-align: center;
+            border-radius: 10px;
+            margin: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .main {
+            width: 90%;
+            margin: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background: #2c3e50;
+            color: white;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>Dashboard</h1>
+</div>
+
+<!-- CARDS -->
+<div class="cards">
+
+    <div class="card">
+        <h3>Total Income</h3>
+        <h2>₹<span id="income">0</span></h2>
+    </div>
+
+    <div class="card">
+        <h3>Pending Amount</h3>
+        <h2>₹<span id="pendingAmount">0</span></h2>
+    </div>
+
+    <div class="card">
+        <h3>Vacant Rooms</h3>
+        <h2><span id="vacantRooms">0</span></h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Tenants</h3>
+        <h2><span id="totalTenants">0</span></h2>
+    </div>
+
+</div>
+
+<div class="main">
+
+    <canvas id="chart"></canvas>
+
+    <h2>Tenant List</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Room</th>
+                <th>Rent</th>
+                <th>Status</th>
+                <th>Payment Date</th>
+            </tr>
+        </thead>
+        <tbody id="tenantTable"></tbody>
+    </table>
+
+</div>
+
+<script>
+
+let tenants = JSON.parse(localStorage.getItem("tenants")) || [];
+
+let totalIncome = 0;
+let pendingAmount = 0;
+let totalRooms = 20;
+
+let occupiedRooms = new Set();
+
+let paid = 0;
+let unpaid = 0;
+
+let table = document.getElementById("tenantTable");
+
+tenants.forEach(t => {
+
+    let rent = Number(t.rent);
+
+    if (t.status === "Paid") {
+        totalIncome += rent;
+        paid++;
+    } else {
+        pendingAmount += rent;
+        unpaid++;
+    }
+
+    occupiedRooms.add(t.room);
+
+    let color = t.status === "Paid" ? "green" : "red";
+
+    let row = `
+    <tr>
+        <td>${t.name}</td>
+        <td>${t.room}</td>
+        <td>₹${t.rent}</td>
+        <td style="color:${color}; font-weight:bold;">${t.status}</td>
+        <td>${t.date || "-"}</td>
+    </tr>
+    `;
+
+    table.innerHTML += row;
+});
+
+// UPDATE UI
+document.getElementById("income").innerText = totalIncome;
+document.getElementById("pendingAmount").innerText = pendingAmount;
+document.getElementById("vacantRooms").innerText = totalRooms - occupiedRooms.size;
+document.getElementById("totalTenants").innerText = tenants.length;
+
+// CHART
+new Chart(document.getElementById("chart"), {
+    type: 'doughnut',
+    data: {
+        labels: ['Paid', 'Not Paid'],
+        datasets: [{
+            data: [paid, unpaid]
+        }]
+    }
+});
+
+</script>
+
+</body>
+</html>

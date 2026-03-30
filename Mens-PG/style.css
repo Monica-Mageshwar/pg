@@ -1,0 +1,209 @@
+body {
+    margin: 0;
+    font-family: Arial;
+}
+
+/* ✅ STICKY NAVBAR */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+    background: black;
+    color: white;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    font-size: 30px;
+    margin-right: 10px;
+}
+
+.nav-links a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #00ff88;
+    transform: scale(1.1);
+}
+
+.map-btn {
+    background: green;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+/* HERO */
+.hero {
+    height: 80vh;
+    animation: slider 12s infinite;
+    background-size: cover;
+}
+
+@keyframes slider {
+    0% {background-image: url("https://images.unsplash.com/photo-1560448204-e02f11c3d0e2");}
+    33% {background-image: url("https://images.unsplash.com/photo-1505691938895-1758d7feb511");}
+    66% {background-image: url("https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf");}
+}
+
+.overlay {
+    background: rgba(0,0,0,0.5);
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.title {
+    font-size: 60px;
+    color: white;
+    animation: fade 2s;
+}
+
+@keyframes fade {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+
+.highlight span {
+    color: white;
+}
+
+.highlight span:hover {
+    color: yellow;
+}
+
+/* ✅ GAP BETWEEN SECTIONS */
+section {
+    margin-top: 40px;
+}
+
+/* ABOUT */
+.about-bg {
+    height: 70vh;
+    background: url("https://images.unsplash.com/photo-1522708323590-d24dbb6b0267") center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-box {
+    background: rgba(0,0,0,0.6);
+    color: white;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* ROOMS */
+.rooms {
+    text-align: center;
+    padding: 40px;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px gray;
+}
+
+.card img {
+    width: 200px;
+    height: 150px;
+}
+
+.price {
+    color: green;
+}
+
+/* FOOD */
+.food-bg {
+    height: 70vh;
+    background: url("https://images.unsplash.com/photo-1555396273-367ea4eb4db5") center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.food-box {
+    background: rgba(255,255,255,0.9);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.menu-row {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.tag {
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.weekday {background: lightblue;}
+.weekend {background: lavender;}
+
+/* INFO */
+.info-bg {
+    height: 70vh;
+    background: url("https://images.unsplash.com/photo-1505691938895-1758d7feb511") center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.info-box {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+/* FOOTER */
+.footer {
+    background: black;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+.social a {
+    color: white;
+    margin: 10px;
+    text-decoration: none;
+}
+
+.social a:hover {
+    color: #00ff88;
+}
+
+/* WHATSAPP FLOAT */
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: green;
+    color: white;
+    padding: 15px;
+    border-radius: 50%;
+}
